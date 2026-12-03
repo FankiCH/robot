@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<robot name="argus">
+  <link name="base_link"/>
+  <link name="left_wheel_link"/>
+  <link name="right_wheel_link"/>
+  <link name="lidar_link"/>
+  <link name="front_depth_link"/>
+  <link name="rear_depth_link"/>
+  <link name="front_optical_frame"/>
+  <link name="rear_optical_frame"/>
+  <link name="imu_link"/>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel_link"/>
+    <origin xyz="0 0.232 0.10"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel_link"/>
+    <origin xyz="0 -0.232 0.10"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="lidar_mount" type="fixed">
+    <parent link="base_link"/><child link="lidar_link"/><origin xyz="0 0 0.363"/>
+  </joint>
+  <joint name="front_depth_mount" type="fixed">
+    <parent link="base_link"/><child link="front_depth_link"/>
+    <origin xyz="0.329 0 0.249" rpy="0 0.32 0"/>
+  </joint>
+  <joint name="rear_depth_mount" type="fixed">
+    <parent link="base_link"/><child link="rear_depth_link"/>
+    <origin xyz="-0.329 0 0.207" rpy="0 0.35 3.141592653589793"/>
+  </joint>
+  <joint name="front_depth_optics" type="fixed">
+    <parent link="front_depth_link"/><child link="front_optical_frame"/>
+    <origin rpy="-1.570796326794897 0 -1.570796326794897"/>
+  </joint>
+  <joint name="rear_depth_optics" type="fixed">
+    <parent link="rear_depth_link"/><child link="rear_optical_frame"/>
+    <origin rpy="-1.570796326794897 0 -1.570796326794897"/>
+  </joint>
+  <link name="rgb_front_optical_frame"/>
+  <joint name="rgb_front_mount" type="fixed">
+    <parent link="base_link"/><child link="rgb_front_optical_frame"/>
+    <origin xyz="-0.227 0 1.15" rpy="-1.57079632679 0 -1.5707963267948966"/>
+  </joint>
+  <link name="rgb_left_optical_frame"/>
+  <joint name="rgb_left_mount" type="fixed">
+    <parent link="base_link"/><child link="rgb_left_optical_frame"/>
+    <origin xyz="-0.272 0.045 1.15" rpy="-1.57079632679 0 0"/>
+  </joint>
+  <link name="rgb_rear_optical_frame"/>
+  <joint name="rgb_rear_mount" type="fixed">
+    <parent link="base_link"/><child link="rgb_rear_optical_frame"/>
+    <origin xyz="-0.317 0 1.15" rpy="-1.57079632679 0 1.5707963267948966"/>
+  </joint>
+  <link name="rgb_right_optical_frame"/>
+  <joint name="rgb_right_mount" type="fixed">
+    <parent link="base_link"/><child link="rgb_right_optical_frame"/>
+    <origin xyz="-0.272 -0.045 1.15" rpy="-1.57079632679 0 -3.141592653589793"/>
+  </joint>
+  <joint name="imu_mount" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+  </joint>
+</robot>

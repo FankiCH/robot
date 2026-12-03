@@ -1,0 +1,26 @@
+<root BTCPP_format="4" main_tree_to_execute="EditorNavigation">
+  <BehaviorTree ID="EditorNavigation">
+    <PipelineSequence name="FollowCheckpointPath">
+      <RateController hz="4.0">
+        <Fallback>
+          <Sequence>
+            <Inverter>
+              <GlobalUpdatedGoal/>
+            </Inverter>
+            <IsPathValid path="{path}" server_timeout="100"/>
+          </Sequence>
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"
+                             error_code_id="{compute_path_error_code}"/>
+        </Fallback>
+      </RateController>
+      <RecoveryNode name="MakeRoomForTurn" number_of_retries="1">
+        <FollowPath path="{path}" controller_id="FollowPath" error_code_id="{follow_path_error_code}"/>
+        <Sequence name="BackUpAfterControllerStall">
+          <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+          <BackUp backup_dist="0.18" backup_speed="0.10" time_allowance="3.0"
+                  error_code_id="{backup_error_code}"/>
+        </Sequence>
+      </RecoveryNode>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

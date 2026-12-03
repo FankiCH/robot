@@ -1,0 +1,22 @@
+#VRML_SIM R2025a utf8
+
+PROTO TestBox [
+  field SFVec3f translation 0 0 0.1
+  field SFRotation rotation 0 0 1 0
+  field SFVec3f size 0.3 0.3 0.2
+  field SFColor color 0.77 0.50 0.23
+  field SFString name "box"
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Shape {
+        appearance PBRAppearance { baseColor IS color roughness 0.86 metalness 0 }
+        geometry Box { size IS size }
+      }
+    ]
+    boundingObject Box { size IS size }
+  }
+}

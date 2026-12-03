@@ -1,0 +1,200 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../protos/PatrolRobot.proto"
+EXTERNPROTO "../protos/TestBox.proto"
+
+WorldInfo {
+  title "Argus | Lab 02 - Depth"
+  info [
+    "Center lane: 8 cm carton in front, 12 cm target behind the robot."
+    "Left lane: 4 cm beam. Right lane: taller box. G runs the forward and reverse exercise."
+    "1 / 2 / 3 put the robot in the center, left or right test lane."
+  ]
+  basicTimeStep 16
+  coordinateSystem "ENU"
+  lineScale 0.10
+  contactProperties [
+    ContactProperties { material1 "tire" coulombFriction [ 1.25 ] bumpSound "" rollSound "" slideSound "" }
+    ContactProperties { material1 "skid" coulombFriction [ 0.11 ] bumpSound "" rollSound "" slideSound "" }
+  ]
+}
+Viewpoint {
+  position -1.15 -7.1 15.4
+  orientation -0.47455385 0.47455385 0.74134830 1.86571068
+  fieldOfView 1.02
+}
+Background { skyColor [ 0.30 0.38 0.48 ] }
+DirectionalLight { direction 0.35 0.2 -1 intensity 1.4 ambientIntensity 0.65 castShadows TRUE }
+DirectionalLight { direction -0.65 -0.2 -1 intensity 0.55 ambientIntensity 0.18 }
+DEF FLOOR TestBox {
+  name "concrete floor"
+  translation 0 0 -0.071
+  size 12.3 8.9 0.14
+  color 0.33 0.39 0.44
+}
+DEF NORTH_WALL TestBox {
+  name "north wall"
+  translation 0 4.3 0.66
+  size 12 0.14 1.32
+  color 0.44 0.51 0.56
+}
+DEF SOUTH_WALL TestBox {
+  name "south wall"
+  translation 0 -4.3 0.66
+  size 12 0.14 1.32
+  color 0.44 0.51 0.56
+}
+DEF WEST_WALL TestBox {
+  name "west wall"
+  translation -6 0 0.66
+  size 0.14 8.6 1.32
+  color 0.44 0.51 0.56
+}
+DEF EAST_WALL TestBox {
+  name "east wall"
+  translation 6 0 0.66
+  size 0.14 8.6 1.32
+  color 0.44 0.51 0.56
+}
+
+Pose {
+  translation 0 -2.45 0.004
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.15 0.56 0.57 roughness 0.94 metalness 0 }
+      geometry Box { size 9.6 0.032 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 -0.82 0.004
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.15 0.56 0.57 roughness 0.94 metalness 0 }
+      geometry Box { size 9.6 0.032 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 0.82 0.004
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.15 0.56 0.57 roughness 0.94 metalness 0 }
+      geometry Box { size 9.6 0.032 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 2.45 0.004
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.15 0.56 0.57 roughness 0.94 metalness 0 }
+      geometry Box { size 9.6 0.032 0.004 }
+    }
+  ]
+}
+Pose {
+  translation -2 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.53 0.60 roughness 0.94 metalness 0 }
+      geometry Box { size 0.025 4.9 0.004 }
+    }
+  ]
+}
+Pose {
+  translation -1 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.53 0.60 roughness 0.94 metalness 0 }
+      geometry Box { size 0.025 4.9 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.53 0.60 roughness 0.94 metalness 0 }
+      geometry Box { size 0.025 4.9 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 1 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.53 0.60 roughness 0.94 metalness 0 }
+      geometry Box { size 0.025 4.9 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 2 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.53 0.60 roughness 0.94 metalness 0 }
+      geometry Box { size 0.025 4.9 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 3 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.53 0.60 roughness 0.94 metalness 0 }
+      geometry Box { size 0.025 4.9 0.004 }
+    }
+  ]
+}
+DEF FRONT_LOW TestBox {
+  name "front carton height 8 cm"
+  translation 1.4 0 0.04
+  size 0.26 0.46 0.08
+  color 0.83 0.34 0.16
+}
+DEF REAR_LOW TestBox {
+  name "rear carton height 12 cm"
+  translation -1.23 0 0.06
+  size 0.23 0.53 0.12
+  color 0.26 0.44 0.59
+}
+DEF THIN_STICK TestBox {
+  name "horizontal stick height 4 cm"
+  translation 1.21 1.63 0.02
+  size 0.047 0.7 0.04
+  color 0.85 0.58 0.19
+}
+DEF REAR_LEFT TestBox {
+  name "rear left block"
+  translation -1.08 1.84 0.082
+  size 0.36 0.34 0.164
+  color 0.83 0.34 0.16
+}
+DEF FRONT_EDGE TestBox {
+  name "offset low carton"
+  translation 1.59 -1.39 0.053
+  size 0.3 0.36 0.106
+  color 0.85 0.58 0.19
+}
+DEF TALL_BOX TestBox {
+  name "tall box"
+  translation 2.73 -1.65 0.41
+  size 0.59 0.67 0.82
+  color 0.15 0.56 0.57
+}
+DEF REAR_RIGHT TestBox {
+  name "rear right cube"
+  translation -1.3 -1.89 0.09
+  size 0.34 0.26 0.18
+  color 0.26 0.44 0.59
+}
+DEF AISLE_BLOCK TestBox {
+  name "movable corner target"
+  translation -18 -18 0.06
+  size 0.23 0.28 0.12
+  color 0.83 0.34 0.16
+}
+DEF ARGUS PatrolRobot {
+  controllerArgs [ "depth" ]
+}

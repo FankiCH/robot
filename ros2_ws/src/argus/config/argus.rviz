@@ -1,0 +1,90 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Warehouse map
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: 2D lidar
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Size (m): 0.025
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Four RGB views
+      Topic:
+        Value: /argus/rgb/mosaic
+        Reliability Policy: Best Effort
+        Transport Hint: raw
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Last incident
+      Topic:
+        Value: /argus/alert_frame
+        Durability Policy: Transient Local
+        Transport Hint: raw
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Low obstacles
+      Topic:
+        Value: /argus/depth/obstacles
+        Reliability Policy: Best Effort
+      Size (m): 0.035
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: Planned path
+      Topic:
+        Value: /plan
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Global costmap
+      Alpha: 0.35
+      Color Scheme: costmap
+      Topic:
+        Value: /global_costmap/costmap
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Enabled: true
+      Name: AMCL estimate
+      Topic:
+        Value: /amcl_pose
+    - Class: rviz_default_plugins/Polygon
+      Enabled: true
+      Name: Robot footprint
+      Topic:
+        Value: /local_costmap/published_footprint
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: Robot frames
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Named patrol waypoints
+      Topic:
+        Value: /argus/waypoints
+        Durability Policy: Transient Local
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 38; 46; 56
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 45
+Window Geometry:
+  Width: 1280
+  Height: 800

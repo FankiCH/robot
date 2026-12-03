@@ -1,0 +1,216 @@
+amcl:
+  ros__parameters:
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    scan_topic: /scan
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    laser_model_type: likelihood_field
+    laser_min_range: 0.10
+    laser_max_range: 12.0
+    transform_tolerance: 0.6
+    update_min_d: 0.14
+    update_min_a: 0.14
+    min_particles: 300
+    max_particles: 1400
+    max_beams: 80
+    tf_broadcast: true
+
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_link
+    odom_topic: /odom
+    transform_tolerance: 0.30
+    navigators: ["navigate_to_pose"]
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
+
+planner_server:
+  ros__parameters:
+    planner_plugins: ["GridBased"]
+    expected_planner_frequency: 5.0
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.25
+      use_astar: true
+      allow_unknown: false
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    enable_stamped_cmd_vel: false
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["goal_checker"]
+    controller_plugins: ["FollowPath"]
+    odom_topic: /odom
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.5
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.12
+      movement_time_allowance: 15.0
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.25
+      yaw_goal_tolerance: 0.45
+      stateful: true
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      min_vel_x: 0.0
+      min_vel_y: 0.0
+      max_vel_x: 0.50
+      max_vel_y: 0.0
+      max_vel_theta: 1.1
+      min_speed_xy: 0.0
+      max_speed_xy: 0.50
+      min_speed_theta: 0.0
+      acc_lim_x: 1.2
+      acc_lim_y: 0.0
+      acc_lim_theta: 2.5
+      decel_lim_x: -1.2
+      decel_lim_y: 0.0
+      decel_lim_theta: -2.5
+      vx_samples: 16
+      vy_samples: 1
+      vtheta_samples: 24
+      sim_time: 1.55
+      linear_granularity: 0.04
+      angular_granularity: 0.025
+      # Webots logs show transient odom-to-map transform gaps up to 0.45 s.
+      transform_tolerance: 0.50
+      xy_goal_tolerance: 0.25
+      trans_stopped_velocity: 0.10
+      short_circuit_trajectory_evaluation: true
+      stateful: true
+      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "ObstacleFootprint", "PathAlign", "GoalAlign", "PathDist", "GoalDist"]
+      BaseObstacle:
+        scale: 0.06
+      ObstacleFootprint:
+        scale: 0.06
+      PathAlign:
+        scale: 22.0
+        forward_point_distance: 0.22
+      GoalAlign:
+        scale: 16.0
+        forward_point_distance: 0.22
+      PathDist:
+        scale: 28.0
+      GoalDist:
+        scale: 20.0
+      RotateToGoal:
+        scale: 27.0
+        slowing_factor: 5.0
+
+behavior_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: false
+    local_costmap_topic: local_costmap/costmap_raw
+    global_costmap_topic: global_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_footprint_topic: global_costmap/published_footprint
+    local_frame: odom
+    global_frame: map
+    robot_base_frame: base_link
+    transform_tolerance: 0.30
+    max_rotational_vel: 0.95
+    min_rotational_vel: 0.20
+    rotational_acc_lim: 2.5
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait"]
+    spin:
+      plugin: "nav2_behaviors::Spin"
+    backup:
+      plugin: "nav2_behaviors::BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors::DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors::Wait"
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: base_link
+      rolling_window: true
+      width: 5
+      height: 5
+      resolution: 0.05
+      update_frequency: 10.0
+      publish_frequency: 4.0
+      # The controller server also uses this tolerance to check the goal pose.
+      transform_tolerance: 0.50
+      footprint: "[[0.32,0.265],[0.32,-0.265],[-0.32,-0.265],[-0.32,0.265]]"
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        observation_sources: scan low
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          # Jazzy defaults the per-source height ceiling to 0 m.
+          max_obstacle_height: 2.0
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          obstacle_max_range: 4.5
+          raytrace_max_range: 5.0
+        low:
+          topic: /argus/depth/obstacles
+          data_type: PointCloud2
+          marking: true
+          clearing: false
+          min_obstacle_height: 0.028
+          max_obstacle_height: 0.48
+          obstacle_max_range: 3.5
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.65
+        cost_scaling_factor: 4.0
+      always_send_full_costmap: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: base_link
+      resolution: 0.05
+      track_unknown_space: true
+      update_frequency: 4.0
+      publish_frequency: 2.0
+      transform_tolerance: 0.30
+      footprint: "[[0.32,0.265],[0.32,-0.265],[-0.32,-0.265],[-0.32,0.265]]"
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        # Low obstacles must be visible to NavFn as well as to DWB.
+        observation_sources: scan low
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          max_obstacle_height: 2.0
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          obstacle_max_range: 9.0
+          raytrace_max_range: 10.0
+        low:
+          topic: /argus/depth/obstacles
+          data_type: PointCloud2
+          marking: true
+          clearing: false
+          min_obstacle_height: 0.028
+          max_obstacle_height: 0.48
+          obstacle_max_range: 3.5
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.67
+        cost_scaling_factor: 4.0
+      always_send_full_costmap: true

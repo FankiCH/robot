@@ -1,0 +1,285 @@
+#VRML_SIM R2025a utf8
+
+# template language: javascript
+
+PROTO PatrolRobot [
+  field SFVec3f translation 0 0 0.004
+  field SFRotation rotation 0 0 1 0
+  field SFString name "Argus"
+  field SFString controller "warehouse_patrol"
+  field MFString controllerArgs []
+  field SFFloat cameraHeight 1.15
+] {
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    supervisor TRUE
+    controller IS controller
+    controllerArgs IS controllerArgs
+    contactMaterial "skid"
+    children [
+      Pose {
+        translation 0 0 0.205
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.065 0.11 0.16 roughness 0.8 metalness 0 }
+            geometry Box { size 0.60 0.44 0.15 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.018 0 0.287
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.08 0.50 0.54 roughness 0.55 metalness 0 }
+            geometry Box { size 0.54 0.42 0.055 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.268 0 0.316
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.94 0.71 0.25 roughness 0.75 metalness 0 }
+            geometry Box { size 0.035 0.34 0.008 }
+          }
+        ]
+      }
+      TouchSensor {
+        translation 0.301 0 0.158
+        name "front_bumper"
+        type "bumper"
+        children [
+          DEF BUMPER_SHAPE Shape {
+            appearance PBRAppearance { baseColor 0.11 0.16 0.20 roughness 0.9 metalness 0 }
+            geometry Box { size 0.036 0.48 0.055 }
+          }
+        ]
+        boundingObject Box { size 0.036 0.48 0.055 }
+      }
+      TouchSensor {
+        translation -0.301 0 0.158
+        name "rear_bumper"
+        type "bumper"
+        children [ USE BUMPER_SHAPE ]
+        boundingObject Box { size 0.036 0.48 0.055 }
+      }
+      DEF CAMERA_MAST Pose {
+        translation -0.272 0 %<= (fields.cameraHeight.value + 0.315) / 2 >%
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.15 0.19 0.23 roughness 0.7 metalness 0 }
+            geometry Cylinder { radius 0.009 height %<= fields.cameraHeight.value - 0.315 >% subdivision 16 }
+          }
+        ]
+      }
+      Camera {
+        translation -0.227 0 %<= fields.cameraHeight.value >%
+        rotation 0 0 1 0
+        name "rgb_front"
+        width 480
+        height 270
+        fieldOfView 1.832595715
+        near 0.03
+        recognition Recognition { maxRange 8 occlusion 2 frameThickness 1 frameColor 1 0.31 0.15 }
+      }
+      Camera {
+        translation -0.272 0.045 %<= fields.cameraHeight.value >%
+        rotation 0 0 1 1.5707963267948966
+        name "rgb_left"
+        width 480
+        height 270
+        fieldOfView 1.832595715
+        near 0.03
+        recognition Recognition { maxRange 8 occlusion 2 frameThickness 1 frameColor 1 0.31 0.15 }
+      }
+      Camera {
+        translation -0.317 0 %<= fields.cameraHeight.value >%
+        rotation 0 0 1 3.141592653589793
+        name "rgb_rear"
+        width 480
+        height 270
+        fieldOfView 1.832595715
+        near 0.03
+        recognition Recognition { maxRange 8 occlusion 2 frameThickness 1 frameColor 1 0.31 0.15 }
+      }
+      Camera {
+        translation -0.272 -0.045 %<= fields.cameraHeight.value >%
+        rotation 0 0 1 -1.5707963267948966
+        name "rgb_right"
+        width 480
+        height 270
+        fieldOfView 1.832595715
+        near 0.03
+        recognition Recognition { maxRange 8 occlusion 2 frameThickness 1 frameColor 1 0.31 0.15 }
+      }
+      Pose {
+        translation 0 0 0.337
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.08 0.12 0.16 roughness 0.55 metalness 0 }
+            geometry Cylinder { radius 0.087 height 0.062 subdivision 32 }
+          }
+        ]
+      }
+      Lidar {
+        translation 0 0 0.363
+        name "lidar_2d"
+        horizontalResolution 720
+        fieldOfView 6.283185307179586
+        numberOfLayers 1
+        near 0.09
+        minRange 0.10
+        maxRange 12
+        type "fixed"
+      }
+      Pose {
+        translation 0.308 0 0.249
+        children [
+          DEF SENSOR_BODY Shape {
+            appearance PBRAppearance { baseColor 0.08 0.11 0.15 roughness 0.35 metalness 0 }
+            geometry Box { size 0.032 0.087 0.042 }
+          }
+        ]
+      }
+      Pose {
+        translation -0.308 0 0.207
+        children [ USE SENSOR_BODY ]
+      }
+      RangeFinder {
+        translation 0.329 0 0.249
+        rotation 0 1 0 0.32
+        name "tof_front"
+        width 100
+        height 100
+        fieldOfView 1.3962634
+        near 0.045
+        minRange 0.055
+        maxRange 3
+        resolution 0.004
+      }
+      Pose {
+        translation -0.329 0 0.207
+        rotation 0 0 1 3.141592653589793
+        children [
+          RangeFinder {
+            rotation 0 1 0 0.35
+            name "tof_rear"
+            width 8
+            height 8
+            fieldOfView 1.04719755
+            near 0.035
+            minRange 0.045
+            maxRange 1.5
+            resolution 0.008
+          }
+        ]
+      }
+      InertialUnit { name "imu" }
+      LED {
+        translation 0.14 0 0.333
+        name "status_beacon"
+        color [ 0.15 0.9 0.55, 1 0.54 0.12, 1 0.04 0.02 ]
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.27 0.30 0.33 roughness 0.5 metalness 0 }
+            geometry Cylinder { radius 0.024 height 0.026 subdivision 20 }
+          }
+        ]
+      }
+      Speaker { name "alarm_speaker" }
+      Emitter { name "alarm_radio" channel 46 bufferSize 1048576 }
+      Display { name "sensor_panel" width 416 height 230 }
+      HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor 0 0.232 0.10 }
+        device [
+          RotationalMotor { name "left_motor" maxVelocity 8 maxTorque 5 sound "" }
+          PositionSensor { name "left_encoder" resolution 0.001 }
+        ]
+        endPoint Solid {
+          translation 0 0.232 0.10
+          name "left wheel"
+          contactMaterial "tire"
+          children [
+            DEF WHEEL Pose {
+              rotation 1 0 0 1.57079632679
+              children [
+                Shape {
+                  appearance PBRAppearance { baseColor 0.045 0.055 0.07 roughness 1 metalness 0 }
+                  geometry Cylinder { height 0.055 radius 0.10 subdivision 40 }
+                }
+                Pose {
+                  translation 0 0 0.028
+                  children [
+                    Shape {
+                      appearance PBRAppearance { baseColor 0.275 0.34 0.4 roughness 0.6 metalness 0 }
+                      geometry Cylinder { height 0.006 radius 0.055 subdivision 24 }
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 -0.028
+                  children [
+                    Shape {
+                      appearance PBRAppearance { baseColor 0.275 0.34 0.4 roughness 0.6 metalness 0 }
+                      geometry Cylinder { height 0.006 radius 0.055 subdivision 24 }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+          boundingObject DEF WHEEL_BOUND Pose {
+            rotation 1 0 0 1.57079632679
+            children [ Cylinder { height 0.055 radius 0.1 } ]
+          }
+          physics DEF WHEEL_PHYSICS Physics { density -1 mass 0.36 }
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor 0 -0.232 0.10 }
+        device [
+          RotationalMotor { name "right_motor" maxVelocity 8 maxTorque 5 sound "" }
+          PositionSensor { name "right_encoder" resolution 0.001 }
+        ]
+        endPoint Solid {
+          translation 0 -0.232 0.10
+          name "right wheel"
+          contactMaterial "tire"
+          children [ USE WHEEL ]
+          boundingObject USE WHEEL_BOUND
+          physics USE WHEEL_PHYSICS
+        }
+      }
+      DEF FRONT_SKID Pose {
+        translation 0.233 0 0.035
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.21 0.24 0.27 roughness 0.8 metalness 0 }
+            geometry Sphere { radius 0.035 subdivision 2 }
+          }
+        ]
+      }
+      DEF REAR_SKID Pose {
+        translation -0.233 0 0.035
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.21 0.24 0.27 roughness 0.8 metalness 0 }
+            geometry Sphere { radius 0.035 subdivision 2 }
+          }
+        ]
+      }
+    ]
+    boundingObject Group {
+      children [
+        USE CAMERA_MAST
+        Pose { translation -0.272 0 %<= fields.cameraHeight.value >% children [ Box { size 0.13 0.13 0.045 } ] }
+        Pose { translation 0 0 0.212 children [ Box { size 0.594 0.434 0.148 } ] }
+        Pose { translation 0.233 0 0.035 children [ Sphere { radius 0.035 } ] }
+        Pose { translation -0.233 0 0.035 children [ Sphere { radius 0.035 } ] }
+      ]
+    }
+    physics Physics { density -1 mass 5 centerOfMass [ 0 0 0.13 ] }
+  }
+}

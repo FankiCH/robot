@@ -1,0 +1,77 @@
+#VRML_SIM R2025a utf8
+
+PROTO PatrolPerson [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFColor jacket 0.91 0.25 0.105
+  field SFString name "person"
+  field SFString model "restricted_person"
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    model IS model
+    recognitionColors [ 0.92 0.25 0.11 ]
+    children [
+      Pose {
+        translation 0 0 1.22
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor IS jacket roughness 0.9 metalness 0 }
+            geometry Box { size 0.28 0.44 0.57 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 1.59
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.68 0.46 0.33 roughness 0.9 metalness 0 }
+            geometry Sphere { radius 0.127 subdivision 3 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 1.682
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.91 0.73 0.28 roughness 0.72 metalness 0 }
+            geometry Box { size 0.27 0.265 0.06 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 1.08
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.86 0.85 0.65 roughness 0.8 metalness 0 }
+            geometry Box { size 0.286 0.445 0.04 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.125 0.49
+        children [
+          DEF LEG Shape {
+            appearance PBRAppearance { baseColor 0.105 0.16 0.23 roughness 1 metalness 0 }
+            geometry Box { size 0.18 0.16 0.88 }
+          }
+        ]
+      }
+      Pose { translation 0 -0.125 0.49 children [ USE LEG ] }
+      Pose {
+        translation 0 0.262 1.19
+        rotation 1 0 0 -0.14
+        children [
+          DEF ARM Shape {
+            appearance PBRAppearance { baseColor IS jacket roughness 0.9 metalness 0 }
+            geometry Box { size 0.155 0.105 0.54 }
+          }
+        ]
+      }
+      Pose { translation 0 -0.262 1.19 rotation 1 0 0 0.14 children [ USE ARM ] }
+    ]
+    boundingObject Pose { translation 0 0 0.852 children [ Box { size 0.285 0.445 1.704 } ] }
+  }
+}

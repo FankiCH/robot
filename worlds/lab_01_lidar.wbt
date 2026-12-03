@@ -1,0 +1,204 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../protos/PatrolRobot.proto"
+EXTERNPROTO "../protos/TestBox.proto"
+EXTERNPROTO "../protos/PatrolPerson.proto"
+
+WorldInfo {
+  title "Argus | Lab 01 - 2D lidar"
+  info [
+    "Left cyan wall, fixed poles, low target and three reference panels."
+    "Press G to turn in place. T exports all 720 ranges and both depth matrices."
+    "B inserts or removes a large target. M and arrows for individual checks."
+  ]
+  basicTimeStep 16
+  coordinateSystem "ENU"
+  lineScale 0.10
+  contactProperties [
+    ContactProperties { material1 "tire" coulombFriction [ 1.25 ] bumpSound "" rollSound "" slideSound "" }
+    ContactProperties { material1 "skid" coulombFriction [ 0.11 ] bumpSound "" rollSound "" slideSound "" }
+  ]
+}
+Viewpoint {
+  position -1.15 -7.1 15.4
+  orientation -0.47455385 0.47455385 0.74134830 1.86571068
+  fieldOfView 1.02
+}
+Background { skyColor [ 0.30 0.38 0.48 ] }
+DirectionalLight { direction 0.35 0.2 -1 intensity 1.4 ambientIntensity 0.65 castShadows TRUE }
+DirectionalLight { direction -0.65 -0.2 -1 intensity 0.55 ambientIntensity 0.18 }
+DEF FLOOR TestBox {
+  name "concrete floor"
+  translation 0 0 -0.071
+  size 12.3 8.9 0.14
+  color 0.33 0.39 0.44
+}
+DEF NORTH_WALL TestBox {
+  name "north wall"
+  translation 0 4.3 0.66
+  size 12 0.14 1.32
+  color 0.44 0.51 0.56
+}
+DEF SOUTH_WALL TestBox {
+  name "south wall"
+  translation 0 -4.3 0.66
+  size 12 0.14 1.32
+  color 0.44 0.51 0.56
+}
+DEF WEST_WALL TestBox {
+  name "west wall"
+  translation -6 0 0.66
+  size 0.14 8.6 1.32
+  color 0.44 0.51 0.56
+}
+DEF EAST_WALL TestBox {
+  name "east wall"
+  translation 6 0 0.66
+  size 0.14 8.6 1.32
+  color 0.44 0.51 0.56
+}
+
+Pose {
+  translation 1 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 0.023 5.7 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 2 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 0.023 5.7 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 3 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 0.023 5.7 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 4 0 0.005
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 0.023 5.7 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 -2 0.006
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 9.7 0.022 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 -1 0.006
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 9.7 0.022 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 0 0.006
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 9.7 0.022 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 1 0.006
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 9.7 0.022 0.004 }
+    }
+  ]
+}
+Pose {
+  translation 0 2 0.006
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.36 0.55 0.61 roughness 0.94 metalness 0 }
+      geometry Box { size 9.7 0.022 0.004 }
+    }
+  ]
+}
+DEF AT_1M TestBox {
+  name "reference at 1.0 m from start origin"
+  translation 1.06 0 0.47
+  size 0.12 0.32 0.94
+  color 0.83 0.34 0.16
+}
+DEF AT_2M TestBox {
+  name "reference at 2.0 m along x"
+  translation 2.06 -1 0.5
+  size 0.12 0.4 1
+  color 0.85 0.58 0.19
+}
+DEF AT_3M TestBox {
+  name "reference at 3.0 m along x"
+  translation 3.06 1.4 0.55
+  size 0.12 0.54 1.1
+  color 0.15 0.56 0.57
+}
+DEF SIDE_WALL TestBox {
+  name "long angled screen"
+  translation 2.9 2.85 0.73
+  size 2.4 0.16 1.46
+  color 0.15 0.56 0.57
+  rotation 0 0 1 -0.25
+}
+DEF BELOW_SCAN TestBox {
+  name "low box below the scan plane"
+  translation -0.3 -1.6 0.06
+  size 0.5 0.5 0.12
+  color 0.83 0.34 0.16
+}
+DEF ABOVE_SCAN TestBox {
+  name "high crossbar above the scan plane"
+  translation 0.05 2.24 0.76
+  size 1.72 0.14 0.16
+  color 0.85 0.58 0.19
+}
+DEF SUPPORT TestBox {
+  name "crossbar support"
+  translation -0.81 2.24 0.37
+  size 0.12 0.12 0.74
+  color 0.26 0.44 0.59
+}
+DEF POST TestBox {
+  name "thin post"
+  translation -1.75 1.55 0.62
+  size 0.095 0.095 1.24
+  color 0.15 0.56 0.57
+}
+DEF AISLE_BLOCK TestBox {
+  name "movable test panel"
+  translation -18 -18 0.45
+  size 0.18 1.1 0.9
+  color 0.83 0.34 0.16
+}
+DEF CAMERA_PROBE PatrolPerson {
+  translation -20 -20 0
+  name "camera verification target"
+  model "camera_probe"
+}
+DEF ARGUS PatrolRobot {
+  controllerArgs [ "lidar" ]
+}

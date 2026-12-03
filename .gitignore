@@ -1,0 +1,19 @@
+# Simulation recordings and local run artifacts
+/recordings/
+/Снимок экрана *.png
+
+# Generated controller and ROS workspace outputs
+/controllers/warehouse_patrol/warehouse_patrol.exe
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local editor and temporary files
+*.swp
+*.tmp
+*.bak
+.pytest_cache/
+.mypy_cache/
